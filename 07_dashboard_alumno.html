@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>TLC Soft — Alumno</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f0f3f8;--bg-card:#fff;--border:#dde2ed;--navy:#0f2d5e;--blue:#1a56a0;
+  --blue-light:#e8f0fb;--teal:#0e7490;--teal-light:#e0f7fa;
+  --gold:#c8830a;--gold-light:#fff8e8;--green:#15803d;--green-light:#dcfce7;
+  --amber:#d97706;--amber-light:#fef3c7;--red:#dc2626;
+  --rose:#be185d;--violet:#7c3aed;
+  --text-main:#0f1b2d;--text-mid:#374151;--text-sub:#6b7280;--text-dim:#9ca3af;
+  --shadow-sm:0 1px 4px rgba(15,45,94,.07);--shadow-md:0 4px 18px rgba(15,45,94,.11);
+  --font-h:'Montserrat',sans-serif;--font-b:'Source Sans 3',sans-serif;--font-m:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text-main);font-family:var(--font-b);min-height:100vh;display:flex;flex-direction:column;}
+.watermark{position:fixed;inset:0;z-index:0;pointer-events:none;display:flex;align-items:center;justify-content:center;}
+.watermark-inner{width:500px;height:500px;opacity:.038;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ctext y='78' x='100' text-anchor='middle' font-size='20' font-weight='800' fill='%230f2d5e' font-family='Montserrat,sans-serif'%3ETLC SOFT%3C/text%3E%3Ctext y='100' x='100' text-anchor='middle' font-size='8.5' fill='%230f2d5e' font-family='Montserrat,sans-serif'%3ECOMPETITIVE TECHNICAL%3C/text%3E%3Ctext y='114' x='100' text-anchor='middle' font-size='8.5' fill='%230f2d5e' font-family='Montserrat,sans-serif'%3E%26 LOGISTIC SOFTWARE%3C/text%3E%3Ccircle cx='100' cy='100' r='94' fill='none' stroke='%230f2d5e' stroke-width='3'/%3E%3Ccircle cx='100' cy='100' r='84' fill='none' stroke='%230f2d5e' stroke-width='1'/%3E%3Cpath d='M20 140 Q100 60 180 140' fill='none' stroke='%230f2d5e' stroke-width='2'/%3E%3Cellipse cx='100' cy='140' rx='58' ry='14' fill='none' stroke='%230f2d5e' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-12deg);}
+
+/* TOPBAR */
+.topbar{position:relative;z-index:100;height:56px;padding:0 20px 0 0;display:flex;align-items:center;box-shadow:0 2px 10px rgba(15,45,94,.18);}
+.topbar-brand{width:232px;height:100%;padding:0 18px;display:flex;align-items:center;gap:11px;background:rgba(0,0,0,.16);border-right:1px solid rgba(255,255,255,.1);flex-shrink:0;}
+.brand-emblem{width:34px;height:34px;background:linear-gradient(135deg,#c8830a,#e8a020);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-weight:800;font-size:11px;color:#0f2d5e;flex-shrink:0;}
+.brand-name{font-family:var(--font-h);font-weight:800;font-size:15px;color:#fff;letter-spacing:.04em;}
+.brand-name span{color:#fde68a;}
+.brand-sub{font-size:8px;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;}
+.topbar-center{flex:1;padding:0 18px;display:flex;align-items:center;gap:7px;}
+.chip{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:4px 9px;font-size:11px;color:rgba(255,255,255,.65);font-family:var(--font-h);font-weight:500;}
+.chip span{font-size:13px;}
+.topbar-right{display:flex;align-items:center;gap:11px;padding-left:14px;border-left:1px solid rgba(255,255,255,.1);}
+.notif-btn{background:none;border:none;cursor:pointer;font-size:17px;opacity:.6;color:#fff;position:relative;}
+.notif-dot{position:absolute;top:-1px;right:-1px;width:8px;height:8px;background:#ef4444;border-radius:50%;border:1.5px solid currentColor;}
+.user-pill{display:flex;align-items:center;gap:8px;cursor:pointer;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:5px 13px 5px 5px;}
+.user-avatar{width:29px;height:29px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-h);font-weight:700;font-size:11px;color:#0f2d5e;background:linear-gradient(135deg,#c8830a,#e8a020);}
+.user-name-top{font-size:12px;color:#fff;font-weight:600;}
+.user-role-top{font-size:9px;color:rgba(255,255,255,.45);font-family:var(--font-m);letter-spacing:.04em;}
+.btn-logout{background:none;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);padding:5px 11px;border-radius:5px;font-size:11px;font-family:var(--font-h);font-weight:600;letter-spacing:.06em;cursor:pointer;transition:all .2s;}
+.btn-logout:hover{border-color:#ef4444;color:#ef4444;}
+
+/* LAYOUT */
+.layout{flex:1;display:flex;position:relative;z-index:1;}
+
+/* SIDEBAR */
+.sidebar{width:232px;flex-shrink:0;display:flex;flex-direction:column;padding:16px 0;box-shadow:2px 0 8px rgba(15,45,94,.12);}
+.sidebar-section{margin-bottom:4px;}
+.sidebar-section-label{font-family:var(--font-m);font-size:9px;color:rgba(255,255,255,.26);letter-spacing:.18em;text-transform:uppercase;padding:8px 17px 5px;}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:9px 17px;color:rgba(255,255,255,.58);font-size:13px;font-weight:500;cursor:pointer;transition:all .14s;border-left:3px solid transparent;text-decoration:none;}
+.sidebar-item:hover{background:rgba(255,255,255,.08);color:#fff;}
+.sidebar-item.active{background:rgba(232,160,32,.17);color:#fde68a;border-left-color:#e8a020;}
+.s-icon{font-size:15px;flex-shrink:0;}
+.s-badge{margin-left:auto;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;font-family:var(--font-m);}
+.s-badge.amber{background:#e8a020;color:#0f2d5e;}
+.s-badge.soon{background:rgba(255,255,255,.1);color:rgba(255,255,255,.32);}
+.s-badge.new{background:#22c55e;color:#fff;}
+.s-divider{height:1px;background:rgba(255,255,255,.07);margin:7px 0;}
+.sidebar-footer{margin-top:auto;padding:13px 17px;border-top:1px solid rgba(255,255,255,.07);}
+.sidebar-footer-text{font-family:var(--font-m);font-size:8px;color:rgba(255,255,255,.2);letter-spacing:.1em;}
+
+/* MAIN */
+.main{flex:1;padding:22px 26px;overflow-y:auto;}
+.breadcrumb{font-family:var(--font-m);font-size:10px;color:var(--text-dim);letter-spacing:.08em;margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+.breadcrumb span{opacity:.7;}
+.page-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px;}
+.page-title{font-family:var(--font-h);font-size:24px;font-weight:800;color:var(--navy);line-height:1;}
+.page-title em{font-style:normal;}
+.page-sub{font-size:13px;color:var(--text-sub);margin-top:4px;}
+.page-date{font-family:var(--font-m);font-size:11px;color:var(--text-dim);}
+
+/* ROLE BANNER */
+.role-banner{border-radius:10px;padding:13px 18px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;box-shadow:var(--shadow-md);}
+.rb-left{display:flex;align-items:center;gap:11px;}
+.rb-icon{font-size:24px;}
+.rb-title{font-family:var(--font-h);font-size:13px;font-weight:700;color:#fff;}
+.rb-sub{font-size:11px;color:rgba(255,255,255,.6);margin-top:2px;}
+.rb-actions{display:flex;gap:8px;}
+.btn-rb{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);color:#fff;padding:6px 13px;border-radius:6px;font-family:var(--font-h);font-size:11px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:5px;}
+.btn-rb:hover{background:rgba(255,255,255,.24);}
+.btn-rb.gold{background:linear-gradient(135deg,#c8830a,#e8a020);border-color:transparent;color:#0f2d5e;}
+.btn-rb.gold:hover{filter:brightness(1.08);}
+
+/* KPI */
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:18px;}
+.kpi-card{background:var(--bg-card);border-radius:10px;padding:14px 16px;border:1px solid var(--border);box-shadow:var(--shadow-sm);position:relative;overflow:hidden;animation:fadeUp .4s ease both;}
+.kpi-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;}
+.kpi-card:nth-child(1){animation-delay:.05s}.kpi-card:nth-child(2){animation-delay:.10s}
+.kpi-card:nth-child(3){animation-delay:.15s}.kpi-card:nth-child(4){animation-delay:.20s}
+.kpi-icon{font-size:19px;margin-bottom:6px;}
+.kpi-label{font-family:var(--font-m);font-size:9px;color:var(--text-sub);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;}
+.kpi-value{font-family:var(--font-h);font-size:28px;font-weight:800;color:var(--navy);line-height:1;}
+.kpi-sub{font-size:11px;color:var(--text-sub);margin-top:3px;}
+.up{color:var(--green)}.dn{color:var(--red)}
+
+/* SECTION TITLE */
+.section-title{font-family:var(--font-h);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-sub);margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* MODULE LIST VERTICAL */
+.module-list{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;}
+.mod-card{background:var(--bg-card);border:1.5px solid var(--border);border-radius:12px;overflow:hidden;display:flex;align-items:stretch;box-shadow:var(--shadow-sm);transition:all .2s;cursor:pointer;animation:fadeUp .4s ease both;}
+.mod-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);border-color:var(--mod-color,#1a56a0);}
+.mod-card.disabled{opacity:.42;cursor:not-allowed;}
+.mod-card.disabled:hover{transform:none;box-shadow:var(--shadow-sm);border-color:var(--border);}
+.mod-card::before{content:'';width:4px;flex-shrink:0;background:var(--mod-color,#ccc);}
+.mod-imp{--mod-color:#0e7490;}.mod-log-imp{--mod-color:#1a56a0;}.mod-exp{--mod-color:#be185d;}.mod-log-exp{--mod-color:#15803d;}.mod-maestros{--mod-color:#7c3aed;}
+.mod-illustration{width:170px;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:14px;border-right:1px solid var(--border);background:color-mix(in srgb,var(--mod-color,#1a56a0) 5%,white);}
+.mod-body{flex:1;padding:16px 20px;display:flex;flex-direction:column;justify-content:space-between;}
+.mod-number{font-family:var(--font-m);font-size:9px;color:var(--mod-color,#1a56a0);letter-spacing:.1em;margin-bottom:3px;opacity:.75;}
+.mod-title{font-family:var(--font-h);font-size:16px;font-weight:800;color:var(--text-main);line-height:1.2;margin-bottom:4px;}
+.mod-badge{display:inline-block;padding:2px 9px;border-radius:20px;font-family:var(--font-m);font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:color-mix(in srgb,var(--mod-color,#ccc) 12%,transparent);color:var(--mod-color,#ccc);border:1px solid color-mix(in srgb,var(--mod-color,#ccc) 25%,transparent);margin-bottom:8px;}
+.mod-desc{font-size:12px;color:var(--text-sub);line-height:1.6;margin-bottom:12px;flex:1;}
+.mod-footer{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);}
+.mod-stats{display:flex;gap:14px;}
+.mod-stat{font-family:var(--font-m);font-size:9px;color:var(--text-dim);}
+.mod-stat strong{color:var(--mod-color,#1a56a0);font-size:12px;display:block;font-weight:700;}
+.btn-mod{background:var(--mod-color,#1a56a0);color:#fff;border:none;padding:7px 16px;border-radius:6px;font-family:var(--font-h);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:all .17s;}
+.btn-mod:hover{filter:brightness(1.1);transform:translateX(2px);}
+.btn-mod.dis{background:var(--border);color:var(--text-dim);cursor:not-allowed;}
+.btn-mod.dis:hover{filter:none;transform:none;}
+.mod-card:nth-child(1){animation-delay:.06s}.mod-card:nth-child(2){animation-delay:.12s}
+.mod-card:nth-child(3){animation-delay:.18s}.mod-card:nth-child(4){animation-delay:.24s}
+.mod-card:nth-child(5){animation-delay:.30s}
+
+/* USERS TABLE */
+.user-panel{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:18px;}
+.up-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);}
+.up-title{font-family:var(--font-h);font-size:13px;font-weight:700;color:var(--text-main);display:flex;align-items:center;gap:8px;}
+.up-count{font-family:var(--font-m);font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;}
+.up-actions{display:flex;gap:7px;}
+.btn-add{color:#fff;border:none;padding:6px 13px;border-radius:6px;font-family:var(--font-h);font-size:11px;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:5px;}
+.btn-csv{display:flex;align-items:center;gap:5px;background:var(--gold-light);border:1px solid #fcd34d;color:var(--gold);padding:5px 11px;border-radius:6px;font-family:var(--font-h);font-size:11px;font-weight:700;letter-spacing:.04em;cursor:pointer;}
+.data-table{width:100%;border-collapse:collapse;}
+.data-table th{font-family:var(--font-m);font-size:9px;color:var(--text-dim);letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;text-align:left;border-bottom:1px solid var(--border);}
+.data-table td{padding:9px 14px;font-size:12px;color:var(--text-mid);border-bottom:1px solid #f3f4f6;}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr:hover td{cursor:pointer;}
+.u-name{font-weight:600;color:var(--text-main);}
+.u-id{font-family:var(--font-m);font-size:10px;color:var(--text-dim);}
+.u-exp{font-family:var(--font-m);font-size:10px;}
+.u-exp.ok{color:var(--green)}.u-exp.warn{color:var(--amber)}.u-exp.exp{color:var(--red)}
+.u-action{font-size:12px;cursor:pointer;font-weight:600;}
+.u-action:hover{text-decoration:underline;}
+
+/* BOTTOM GRID */
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.panel{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm);}
+.panel-header{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;border-bottom:1px solid var(--border);}
+.panel-title{font-family:var(--font-h);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-sub);}
+.panel-link{font-family:var(--font-m);font-size:10px;cursor:pointer;letter-spacing:.06em;text-transform:uppercase;}
+.panel-link:hover{text-decoration:underline;}
+.ops-table{width:100%;border-collapse:collapse;}
+.ops-table th{font-family:var(--font-m);font-size:9px;color:var(--text-dim);letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;text-align:left;border-bottom:1px solid var(--border);}
+.ops-table td{padding:8px 14px;font-size:12px;color:var(--text-mid);border-bottom:1px solid #f3f4f6;}
+.ops-table tr:last-child td{border-bottom:none;}
+.ops-table tr:hover td{cursor:pointer;}
+.op-code{font-family:var(--font-m);font-size:11px;font-weight:600;}
+.status-pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:9px;font-family:var(--font-m);font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+.s-ec{background:var(--amber-light);color:var(--amber);}
+.s-cl{background:var(--green-light);color:var(--green);}
+.activity-item{display:flex;gap:10px;padding:9px 14px;border-bottom:1px solid #f3f4f6;}
+.activity-item:last-child{border-bottom:none;}
+.activity-item:hover{cursor:pointer;}
+.a-dot{width:7px;height:7px;border-radius:50%;margin-top:4px;flex-shrink:0;}
+.a-text{font-size:12px;color:var(--text-mid);line-height:1.4;}
+.a-text strong{color:var(--text-main);}
+.a-time{font-family:var(--font-m);font-size:10px;color:var(--text-dim);margin-top:2px;}
+
+/* INFO STRIP */
+.info-strip{display:flex;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;margin-bottom:18px;overflow:hidden;}
+.info-cell{flex:1;padding:11px 16px;border-right:1px solid var(--border);display:flex;align-items:center;gap:9px;}
+.info-cell:last-child{border-right:none;}
+.info-cell-icon{font-size:15px;}
+.info-cell-label{font-family:var(--font-m);font-size:9px;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;}
+.info-cell-value{font-family:var(--font-h);font-size:13px;font-weight:700;color:var(--text-main);}
+
+/* NOTICE (alumno/sección) */
+.notice{background:var(--blue-light);border:1px solid rgba(26,86,160,.2);border-radius:8px;padding:12px 16px;margin-bottom:18px;font-size:12px;color:var(--blue);display:flex;align-items:center;gap:10px;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+.data-table tr:hover td{background:color-mix(in srgb,#7c3aed 6%,white);}
+.ops-table tr:hover td{background:color-mix(in srgb,#7c3aed 5%,white);}
+.activity-item:hover{background:color-mix(in srgb,#7c3aed 4%,white);}
+</style>
+</head>
+<body>
+<div class="watermark"><div class="watermark-inner"></div></div>
+
+<header class="topbar" style="background:#4c1d95;">
+  <div class="topbar-brand">
+    <div class="brand-emblem">TLC</div>
+    <div><div class="brand-name">TLC <span>Soft</span></div><div class="brand-sub">by Chapman</div></div>
+  </div>
+  <div class="topbar-center">
+    <div class="chip"><span>🚢</span> Marítimo</div>
+    <div class="chip"><span>✈️</span> Aéreo</div>
+    <div class="chip"><span>🚛</span> Terrestre</div>
+    <div class="chip"><span>🚂</span> Férreo</div>
+  </div>
+  <div class="topbar-right">
+    <button class="notif-btn" style="--dot-color:#ef4444">🔔<span class="notif-dot" style="border-color:#4c1d95"></span></button>
+    <div class="user-pill">
+      <div class="user-avatar">JT</div>
+      <div><div class="user-name-top">Juan Torres</div><div class="user-role-top">ALUMNO</div></div>
+    </div>
+    <button class="btn-logout">⏻ Salir</button>
+  </div>
+</header>
+<div class="layout">
+
+<aside class="sidebar" style="background:#3b0764;">
+  
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Principal</div>
+    <a class="sidebar-item active"><span class="s-icon">🏠</span> Dashboard</a>
+  </div>
+  <div class="s-divider"></div>
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Módulos</div>
+    <a class="sidebar-item"><span class="s-icon">📦</span> Importaciones <span class="s-badge soon">Pronto</span></a>
+    <a class="sidebar-item"><span class="s-icon">🚢</span> Logístico Import. <span class="s-badge amber">2</span></a>
+    <a class="sidebar-item"><span class="s-icon">📤</span> Exportaciones <span class="s-badge soon">Pronto</span></a>
+    <a class="sidebar-item"><span class="s-icon">✈️</span> Logístico Export. <span class="s-badge soon">Pronto</span></a>
+    <a class="sidebar-item"><span class="s-icon">🗄️</span> Maestros <span class="s-badge new">Nuevo</span></a>
+  </div>
+
+  <div class="sidebar-footer"><div class="sidebar-footer-text">TLC SOFT · v1.0.0 · BUILD 2026.03.09</div></div>
+</aside>
+<main class="main">
+
+<div class="breadcrumb">INICIO <span style="color:#7c3aed">/</span> MI DASHBOARD</div>
+<div class="page-header">
+  <div><div class="page-title">Mi <em style="color:#7c3aed">Dashboard</em></div>
+  <div class="page-sub">Juan Torres · U. de Cartagena · Logística Internacional</div></div>
+  <div class="page-date">LUN 09 MAR 2026 · 08:42 COT</div>
+</div>
+<div class="notice" style="background:#ede9fe;border-color:rgba(124,58,237,.2);color:#7c3aed">
+  📚 <div>Sesión como <strong>Alumno</strong> — Acceso a módulos operativos únicamente. Tu cuenta vence el <strong>31/Dic/2026</strong> (heredado de Prof. María López). Sin acceso a administración de usuarios.</div>
+</div>
+<div class="info-strip">
+  <div class="info-cell"><span class="info-cell-icon">🎓</span><div><div class="info-cell-label">Profesor</div><div class="info-cell-value">María López</div></div></div>
+  <div class="info-cell"><span class="info-cell-icon">🏛️</span><div><div class="info-cell-label">Institución</div><div class="info-cell-value">U. de Cartagena</div></div></div>
+  <div class="info-cell"><span class="info-cell-icon">📅</span><div><div class="info-cell-label">Licencia hasta</div><div class="info-cell-value" style="color:#15803d">31/Dic/2026</div></div></div>
+  <div class="info-cell"><span class="info-cell-icon">🪪</span><div><div class="info-cell-label">Cédula</div><div class="info-cell-value" style="font-family:var(--font-m);font-size:12px">10203040</div></div></div>
+</div>
+<div class="kpi-strip">
+  <div class="kpi-card"><div class="kpi-icon">🚢</div><div class="kpi-label">Mis Ops. en Curso</div><div class="kpi-value" style="color:#7c3aed">2</div><div class="kpi-sub">En proceso activo</div></div>
+  <div class="kpi-card"><div class="kpi-icon">✅</div><div class="kpi-label">Ops. Cerradas</div><div class="kpi-value" style="color:#15803d">3</div><div class="kpi-sub">Historial personal</div></div>
+  <div class="kpi-card"><div class="kpi-icon">⏱️</div><div class="kpi-label">Días prom. ciclo</div><div class="kpi-value" style="color:#c8830a">52.4</div><div class="kpi-sub">Mis operaciones</div></div>
+  <div class="kpi-card"><div class="kpi-icon">📅</div><div class="kpi-label">Días licencia</div><div class="kpi-value" style="color:#1a56a0">297</div><div class="kpi-sub">Vence 31/Dic/2026</div></div>
+</div>
+<div class="section-title">Módulos Disponibles</div>
+<div class="module-list">
+    <div class="mod-card mod-imp">
+      <div class="mod-illustration"><svg width="140" height="115" viewBox="0 0 150 130" xmlns="http://www.w3.org/2000/svg">
+    <rect x="15" y="55" width="80" height="50" rx="4" fill="#0e7490" opacity=".12" stroke="#0e7490" stroke-width="1.5"/>
+    <rect x="15" y="55" width="80" height="12" rx="4" fill="#0e7490" opacity=".28"/>
+    <line x1="42" y1="55" x2="42" y2="105" stroke="#0e7490" stroke-width="1" opacity=".35"/>
+    <line x1="68" y1="55" x2="68" y2="105" stroke="#0e7490" stroke-width="1" opacity=".35"/>
+    <rect x="88" y="20" width="52" height="22" rx="4" fill="#0e7490" opacity=".1" stroke="#0e7490" stroke-width="1"/>
+    <text x="114" y="35" text-anchor="middle" font-size="9" font-weight="700" fill="#0e7490" font-family="monospace">CIF · FOB</text>
+    <path d="M100 75 L130 75" stroke="#0e7490" stroke-width="2.5" stroke-dasharray="4 3" opacity=".45"/>
+    <polygon points="128,70 138,75 128,80" fill="#0e7490" opacity=".65"/>
+    <path d="M18 53 Q55 30 92 53" fill="none" stroke="#0e7490" stroke-width="1.5" opacity=".25"/>
+    <circle cx="120" cy="95" r="14" fill="#c8830a" opacity=".12" stroke="#c8830a" stroke-width="1.5"/>
+    <text x="120" y="100" text-anchor="middle" font-size="12" fill="#c8830a" font-weight="800" opacity=".65">$</text>
+    <rect x="8" y="20" width="58" height="18" rx="4" fill="#c8830a" opacity=".1" stroke="#c8830a" stroke-width="1"/>
+    <text x="37" y="33" text-anchor="middle" font-size="8" fill="#c8830a" font-weight="700" font-family="monospace">ARANCEL · IVA</text>
+    </svg></div>
+      <div class="mod-body">
+        <div>
+          <div class="mod-number">MÓDULO 01</div>
+          <div class="mod-title">Módulo Importaciones</div>
+          <div class="mod-badge">Disponible</div>
+          <div class="mod-desc">Régimen, incoterms (EXW→DDP), costeo CIF, tributos aduaneros (arancel + IVA), 
+    formas de pago: Carta de Crédito, Giro Directo, Leasing Internacional. 
+    Costo total y costo unitario de importación.</div>
+        </div>
+        <div class="mod-footer">
+          <div class="mod-stats"><div class="mod-stat"><strong>3</strong>Operaciones activas</div><div class="mod-stat"><strong>12</strong>Cerradas</div><div class="mod-stat"><strong>7</strong>Proveedores</div></div>
+          <button class="btn-mod " >Abrir módulo →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-card mod-log-imp">
+      <div class="mod-illustration"><svg width="140" height="115" viewBox="0 0 150 130" xmlns="http://www.w3.org/2000/svg">
+    <line x1="20" y1="65" x2="130" y2="65" stroke="#1a56a0" stroke-width="2" stroke-dasharray="5 3" opacity=".28"/>
+    <circle cx="20" cy="65" r="5" fill="#1a56a0" opacity=".75"/><circle cx="47" cy="65" r="5" fill="#1a56a0" opacity=".55"/>
+    <circle cx="74" cy="65" r="5" fill="#1a56a0" opacity=".55"/><circle cx="101" cy="65" r="5" fill="#1a56a0" opacity=".55"/>
+    <circle cx="128" cy="65" r="7" fill="#1a56a0" opacity=".85"/>
+    <path d="M28 50 L48 50 L52 38 L36 38 Z" fill="#1a56a0" opacity=".18" stroke="#1a56a0" stroke-width="1.2"/>
+    <rect x="36" y="30" width="2" height="10" fill="#1a56a0" opacity=".35"/>
+    <path d="M28 50 L24 58 L52 58 L48 50Z" fill="#1a56a0" opacity=".28"/>
+    <path d="M85 30 L105 38 L98 42 L90 40 Z" fill="#1a56a0" opacity=".22"/>
+    <rect x="100" y="48" width="30" height="16" rx="2" fill="#1a56a0" opacity=".13" stroke="#1a56a0" stroke-width="1.2"/>
+    <circle cx="108" cy="66" r="4" fill="#1a56a0" opacity=".35"/><circle cx="126" cy="66" r="4" fill="#1a56a0" opacity=".35"/>
+    <rect x="15" y="85" width="8" height="30" rx="2" fill="#1a56a0" opacity=".55"/>
+    <rect x="25" y="92" width="8" height="23" rx="2" fill="#c8830a" opacity=".55"/>
+    <rect x="42" y="90" width="8" height="25" rx="2" fill="#1a56a0" opacity=".55"/>
+    <rect x="52" y="87" width="8" height="28" rx="2" fill="#c8830a" opacity=".55"/>
+    <rect x="69" y="82" width="8" height="33" rx="2" fill="#1a56a0" opacity=".55"/>
+    <rect x="79" y="95" width="8" height="20" rx="2" fill="#c8830a" opacity=".55"/>
+    <line x1="10" y1="115" x2="110" y2="115" stroke="#1a56a0" stroke-width="1.5" opacity=".28"/>
+    <rect x="115" y="84" width="8" height="8" rx="1" fill="#1a56a0" opacity=".55"/>
+    <text x="126" y="92" font-size="7" fill="#374151" font-family="sans-serif">Est.</text>
+    <rect x="115" y="96" width="8" height="8" rx="1" fill="#c8830a" opacity=".55"/>
+    <text x="126" y="104" font-size="7" fill="#374151" font-family="sans-serif">Real</text>
+    </svg></div>
+      <div class="mod-body">
+        <div>
+          <div class="mod-number">MÓDULO 02</div>
+          <div class="mod-title">Logístico Importación</div>
+          <div class="mod-badge">Disponible</div>
+          <div class="mod-desc">19 etapas desde pedido a fábrica hasta bodega destino en Colombia. 
+    Tiempos estimados vs reales, fechas CIF · Salida aduana · Entrega final. 
+    Análisis gráfico Estimado vs Real con desviaciones por etapa.</div>
+        </div>
+        <div class="mod-footer">
+          <div class="mod-stats"><div class="mod-stat"><strong>19</strong>Etapas</div><div class="mod-stat"><strong>3</strong>En curso</div><div class="mod-stat"><strong>55.6d</strong>Ciclo prom.</div></div>
+          <button class="btn-mod " >Abrir módulo →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-card mod-exp disabled">
+      <div class="mod-illustration"><svg width="140" height="115" viewBox="0 0 150 130" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 65 L50 65" stroke="#be185d" stroke-width="2.5" opacity=".4"/>
+    <polygon points="48,59 60,65 48,71" fill="#be185d" opacity=".6"/>
+    <rect x="62" y="45" width="42" height="42" rx="4" fill="#be185d" opacity=".08" stroke="#be185d" stroke-width="1.5"/>
+    <path d="M62 58 L104 58" stroke="#be185d" stroke-width="1" opacity=".35"/>
+    <path d="M83 45 L83 87" stroke="#be185d" stroke-width="1" opacity=".35"/>
+    <text x="83" y="75" text-anchor="middle" font-size="9" fill="#be185d" font-weight="700" font-family="monospace">EXW</text>
+    <rect x="108" y="30" width="36" height="20" rx="4" fill="#be185d" opacity=".1" stroke="#be185d" stroke-width="1"/>
+    <text x="126" y="44" text-anchor="middle" font-size="9" fill="#be185d" font-weight="700" font-family="monospace">PRICE$</text>
+    <circle cx="110" cy="100" r="22" fill="none" stroke="#be185d" stroke-width="1.5" opacity=".18"/>
+    <ellipse cx="110" cy="100" rx="12" ry="22" fill="none" stroke="#be185d" stroke-width="1" opacity=".18"/>
+    <line x1="88" y1="100" x2="132" y2="100" stroke="#be185d" stroke-width="1" opacity=".18"/>
+    <rect x="10" y="86" width="24" height="20" rx="2" fill="#be185d" opacity=".1" stroke="#be185d" stroke-width="1.2"/>
+    <text x="22" y="99" text-anchor="middle" font-size="8" fill="#be185d" opacity=".55" font-family="monospace">PKG</text>
+    <path d="M10 25 L50 20 L90 28 L130 18" fill="none" stroke="#be185d" stroke-width="1.5" opacity=".4" stroke-dasharray="3 2"/>
+    <circle cx="130" cy="18" r="3" fill="#be185d" opacity=".5"/>
+    </svg></div>
+      <div class="mod-body">
+        <div>
+          <div class="mod-number">MÓDULO 03</div>
+          <div class="mod-title">Módulo Exportaciones</div>
+          <div class="mod-badge">Próximamente</div>
+          <div class="mod-desc">Costeo de exportación desde EXW: empaques primario/secundario/terciario, unitarización, 
+    seguro, flete, operador aduanero. Determinación de precio de venta en moneda extranjera 
+    y análisis de competitividad exportadora.</div>
+        </div>
+        <div class="mod-footer">
+          <div class="mod-stats"><span style="font-family:var(--font-m);font-size:10px;color:var(--text-dim)">En desarrollo</span></div>
+          <button class="btn-mod dis" disabled>Próximamente</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-card mod-log-exp disabled">
+      <div class="mod-illustration"><svg width="140" height="115" viewBox="0 0 150 130" xmlns="http://www.w3.org/2000/svg">
+    <rect x="8" y="65" width="28" height="28" rx="2" fill="#15803d" opacity=".13" stroke="#15803d" stroke-width="1.5"/>
+    <rect x="14" y="55" width="6" height="12" rx="1" fill="#15803d" opacity=".22"/>
+    <rect x="24" y="50" width="6" height="17" rx="1" fill="#15803d" opacity=".22"/>
+    <path d="M40 79 L110 79" stroke="#15803d" stroke-width="2" opacity=".38"/>
+    <polygon points="108,73 120,79 108,85" fill="#15803d" opacity=".65"/>
+    <circle cx="50" cy="79" r="3" fill="#15803d" opacity=".45"/><circle cx="65" cy="79" r="3" fill="#15803d" opacity=".45"/>
+    <circle cx="80" cy="79" r="3" fill="#15803d" opacity=".45"/><circle cx="95" cy="79" r="3" fill="#15803d" opacity=".45"/>
+    <rect x="118" y="55" width="24" height="16" rx="2" fill="#15803d" opacity=".13" stroke="#15803d" stroke-width="1.2"/>
+    <line x1="130" y1="55" x2="130" y2="71" stroke="#15803d" stroke-width="1" opacity=".28"/>
+    <line x1="75" y1="40" x2="75" y2="70" stroke="#15803d" stroke-width="1.5" opacity=".38"/>
+    <rect x="75" y="40" width="14" height="9" rx="1" fill="#15803d" opacity=".28"/>
+    <rect x="10" y="100" width="16" height="16" rx="2" fill="#15803d" opacity=".18" stroke="#15803d" stroke-width="1"/>
+    <rect x="14" y="96" width="16" height="16" rx="2" fill="#15803d" opacity=".13" stroke="#15803d" stroke-width="1"/>
+    <rect x="18" y="92" width="16" height="16" rx="2" fill="#15803d" opacity=".08" stroke="#15803d" stroke-width="1"/>
+    <path d="M110 30 L138 38 L130 43 L118 41 Z" fill="#15803d" opacity=".18" stroke="#15803d" stroke-width="1"/>
+    <circle cx="132" cy="108" r="10" fill="none" stroke="#15803d" stroke-width="1.5" opacity=".22"/>
+    <text x="132" y="113" text-anchor="middle" font-size="10" fill="#15803d" opacity=".45">✓</text>
+    </svg></div>
+      <div class="mod-body">
+        <div>
+          <div class="mod-number">MÓDULO 04</div>
+          <div class="mod-title">Logístico Exportación</div>
+          <div class="mod-badge">Próximamente</div>
+          <div class="mod-desc">21 etapas del ciclo logístico de exportación: producción, empaques, unitarización, 
+    manipuleo en origen, reserva de contenedores, operador aduanero nacional, tránsito 
+    internacional y entrega al cliente final en el exterior.</div>
+        </div>
+        <div class="mod-footer">
+          <div class="mod-stats"><span style="font-family:var(--font-m);font-size:10px;color:var(--text-dim)">En desarrollo</span></div>
+          <button class="btn-mod dis" disabled>Próximamente</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-card mod-maestros">
+      <div class="mod-illustration"><svg width="140" height="115" viewBox="0 0 150 130" xmlns="http://www.w3.org/2000/svg">
+    <rect x="10" y="90" width="70" height="30" rx="4" fill="#7c3aed" opacity=".1" stroke="#7c3aed" stroke-width="1.5"/>
+    <rect x="10" y="75" width="70" height="20" rx="4" fill="#7c3aed" opacity=".13" stroke="#7c3aed" stroke-width="1.5"/>
+    <rect x="10" y="62" width="70" height="18" rx="4" fill="#7c3aed" opacity=".16" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="45" y="108" text-anchor="middle" font-size="7" fill="#7c3aed" font-weight="600" font-family="monospace">PROVEEDORES</text>
+    <text x="45" y="88" text-anchor="middle" font-size="7" fill="#7c3aed" font-weight="600" font-family="monospace">RUTAS</text>
+    <text x="45" y="74" text-anchor="middle" font-size="7" fill="#7c3aed" font-weight="600" font-family="monospace">ADUANEROS</text>
+    <circle cx="105" cy="35" r="16" fill="#7c3aed" opacity=".08" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="105" y="41" text-anchor="middle" font-size="16" fill="#7c3aed" opacity=".55">🏭</text>
+    <circle cx="134" cy="65" r="12" fill="#7c3aed" opacity=".08" stroke="#7c3aed" stroke-width="1.2"/>
+    <text x="134" y="70" text-anchor="middle" font-size="12" fill="#7c3aed" opacity=".55">🚛</text>
+    <circle cx="105" cy="90" r="11" fill="#7c3aed" opacity=".08" stroke="#7c3aed" stroke-width="1.2"/>
+    <text x="105" y="95" text-anchor="middle" font-size="11" fill="#7c3aed" opacity=".55">📋</text>
+    <line x1="84" y1="68" x2="93" y2="55" stroke="#7c3aed" stroke-width="1" opacity=".28" stroke-dasharray="3 2"/>
+    <line x1="84" y1="78" x2="122" y2="65" stroke="#7c3aed" stroke-width="1" opacity=".28" stroke-dasharray="3 2"/>
+    <rect x="88" y="14" width="50" height="16" rx="8" fill="#7c3aed" opacity=".08" stroke="#7c3aed" stroke-width="1"/>
+    <text x="113" y="26" text-anchor="middle" font-size="8" fill="#7c3aed" opacity=".55" font-family="monospace">🔍 buscar</text>
+    <rect x="8" y="38" width="46" height="16" rx="3" fill="#c8830a" opacity=".1" stroke="#c8830a" stroke-width="1"/>
+    <text x="31" y="50" text-anchor="middle" font-size="7" fill="#c8830a" font-weight="700" font-family="monospace">481810000</text>
+    </svg></div>
+      <div class="mod-body">
+        <div>
+          <div class="mod-number">MÓDULO 05</div>
+          <div class="mod-title">Maestros &amp; Catálogos</div>
+          <div class="mod-badge">Disponible</div>
+          <div class="mod-desc">Gestión centralizada: proveedores internacionales, operadores aduaneros, 
+    transportadoras, aseguradoras, posiciones arancelarias y rutas logísticas. 
+    Accesible también directamente desde cada módulo operativo.</div>
+        </div>
+        <div class="mod-footer">
+          <div class="mod-stats"><div class="mod-stat"><strong>7</strong>Proveedores</div><div class="mod-stat"><strong>4</strong>Rutas</div><div class="mod-stat"><strong>3</strong>Aduaneros</div></div>
+          <button class="btn-mod " >Abrir módulo →</button>
+        </div>
+      </div>
+    </div></div>
+<div class="section-title">Mis Operaciones</div>
+<div class="bottom-grid">
+  <div class="panel">
+    <div class="panel-header"><div class="panel-title">Mis Operaciones</div><span class="panel-link" style="color:#7c3aed">Ver todas →</span></div>
+    <table class="ops-table">
+      <thead><tr><th>Código</th><th>Producto</th><th>Etapa actual</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td><span class="op-code" style="color:#7c3aed">IMP-2026-A08</span></td><td>Cosméticos</td><td>DIAN</td><td><span class="status-pill s-ec">En curso</span></td></tr>
+        <tr><td><span class="op-code" style="color:#7c3aed">IMP-2026-A07</span></td><td>Textiles Sintét.</td><td>Tránsito intern.</td><td><span class="status-pill s-ec">En curso</span></td></tr>
+        <tr><td><span class="op-code" style="color:#7c3aed">IMP-2026-A06</span></td><td>Electrónica</td><td>Completada</td><td><span class="status-pill s-cl">Cerrada</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="panel">
+    <div class="panel-header"><div class="panel-title">Mi Actividad</div><span class="panel-link" style="color:#7c3aed">Ver todo →</span></div>
+    <div>
+      <div class="activity-item"><div class="a-dot" style="background:#7c3aed"></div><div><div class="a-text">Actualicé etapa <strong>DIAN</strong> en <strong>IMP-2026-A08</strong></div><div class="a-time">Hoy · 07:45</div></div></div>
+      <div class="activity-item"><div class="a-dot" style="background:#c8830a"></div><div><div class="a-text">Avancé a <strong>Tránsito Internacional</strong> en IMP-2026-A07</div><div class="a-time">Ayer · 16:00</div></div></div>
+      <div class="activity-item"><div class="a-dot" style="background:#15803d"></div><div><div class="a-text">Cerré operación <strong>IMP-2026-A06</strong> — 48.2 días</div><div class="a-time">03 Mar · 11:00</div></div></div>
+    </div>
+  </div>
+</div>
+</main>
+</div>
+</body>
+</html>

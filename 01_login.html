@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TLC Soft — Ingreso</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    .help-btn {
+      background: #ffc107;
+      color: black;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      border: #0f1b2d;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+  </style>
+  <style>
+    :root {
+      --white: #ffffff;
+      --bg: #f4f6fa;
+      --bg-card: #ffffff;
+      --border: #d8dde8;
+      --border-focus: #1a56a0;
+      --navy: #0f2d5e;
+      --navy-mid: #1a4a8a;
+      --blue: #1a56a0;
+      --blue-light: #e8f0fb;
+      --gold: #c8830a;
+      --gold-light: #fff4e0;
+      --teal: #0e7490;
+      --green: #15803d;
+      --red: #dc2626;
+      --text-main: #0f1b2d;
+      --text-mid: #374151;
+      --text-sub: #6b7280;
+      --text-dim: #9ca3af;
+      --shadow-sm: 0 1px 4px rgba(15, 45, 94, .07);
+      --shadow-md: 0 4px 20px rgba(15, 45, 94, .11);
+      --shadow-lg: 0 8px 40px rgba(15, 45, 94, .16);
+      --font-h: 'Montserrat', sans-serif;
+      --font-b: 'Source Sans 3', sans-serif;
+      --font-m: 'JetBrains Mono', monospace;
+      --r: 10px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-b);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── WATERMARK ─── */
+    .watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .watermark-inner {
+      width: 480px;
+      height: 480px;
+      opacity: .055;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ctext y='80' x='100' text-anchor='middle' font-size='22' font-weight='800' fill='%230f2d5e' font-family='Montserrat,sans-serif'%3ETLC SOFT%3C/text%3E%3Ctext y='105' x='100' text-anchor='middle' font-size='9' fill='%230f2d5e' font-family='Montserrat,sans-serif'%3ECOMPETITIVE TECHNICAL%3C/text%3E%3Ctext y='118' x='100' text-anchor='middle' font-size='9' fill='%230f2d5e' font-family='Montserrat,sans-serif'%3E%26 LOGISTIC SOFTWARE%3C/text%3E%3Ccircle cx='100' cy='100' r='95' fill='none' stroke='%230f2d5e' stroke-width='3'/%3E%3Ccircle cx='100' cy='100' r='85' fill='none' stroke='%230f2d5e' stroke-width='1'/%3E%3Cpath d='M20 140 Q100 60 180 140' fill='none' stroke='%230f2d5e' stroke-width='2'/%3E%3Cellipse cx='100' cy='140' rx='60' ry='15' fill='none' stroke='%230f2d5e' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat;
+      transform: rotate(-12deg);
+    }
+
+    /* ── TOPBAR ─── */
+    .topbar {
+      position: relative;
+      z-index: 10;
+      background: var(--navy);
+      padding: 0 36px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(15, 45, 94, .25);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #c8830a, #e8a020);
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-h);
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--navy);
+    }
+
+    .brand-text {}
+
+    .brand-name {
+      font-family: var(--font-h);
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      letter-spacing: .04em;
+    }
+
+    .brand-name span {
+      color: #e8a020;
+    }
+
+    .brand-sub {
+      font-size: 9px;
+      color: rgba(255, 255, 255, .5);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-family: var(--font-m);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .transport-icon {
+      font-size: 20px;
+      opacity: .6;
+    }
+
+    /* ── MAIN LAYOUT ─── */
+    .page {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── LOGIN CARD ─── */
+    .login-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-card);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      padding: 28px 32px 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .card-header-title {
+      font-family: var(--font-h);
+      font-weight: 700;
+      font-size: 20px;
+      color: #fff;
+      letter-spacing: .03em;
+    }
+
+    .card-header-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .6);
+      margin-top: 4px;
+      letter-spacing: .06em;
+    }
+
+    .header-wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 24px;
+      background: var(--bg-card);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .card-body {
+      padding: 24px 32px 32px;
+    }
+
+    /* ── STEP 1: tipo de usuario ─── */
+    .step-label {
+      font-family: var(--font-h);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-label::before {
+      content: '01';
+      font-family: var(--font-m);
+      font-size: 10px;
+      background: var(--blue-light);
+      color: var(--blue);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .user-type-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .type-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      transition: all .18s;
+      position: relative;
+    }
+
+    .type-btn:hover {
+      border-color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .type-btn.selected {
+      border-color: var(--blue);
+      background: var(--blue-light);
+      box-shadow: 0 0 0 3px rgba(26, 86, 160, .12);
+    }
+
+    .type-btn.selected::after {
+      content: '✓';
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 18px;
+      height: 18px;
+      background: var(--blue);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 18px;
+      text-align: center;
+    }
+
+    .type-icon {
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .type-label {
+      font-family: var(--font-h);
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--text-mid);
+      letter-spacing: .04em;
+      text-align: center;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .type-btn.selected .type-label {
+      color: var(--blue);
+    }
+
+    /* ── STEP 2: credenciales ─── */
+    .step-label-2::before {
+      content: '02';
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-h);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-mid);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: var(--font-b);
+      color: var(--text-main);
+      background: var(--bg);
+      transition: all .18s;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--border-focus);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(26, 86, 160, .09);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .input-icon-wrap {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+    }
+
+    .input-icon~.form-input {
+      padding-left: 38px;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      margin-top: 8px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: var(--font-h);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: all .18s;
+      box-shadow: 0 4px 14px rgba(26, 86, 160, .3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(26, 86, 160, .38);
+      filter: brightness(1.07);
+    }
+
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+      position: relative;
+    }
+
+    .divider::after {
+      content: 'o';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-card);
+      padding: 0 10px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .error-msg {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    /* ── SELECTED TYPE BADGE ─── */
+    .selected-type-bar {
+      background: var(--blue-light);
+      border: 1px solid rgba(26, 86, 160, .2);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--blue);
+      font-weight: 500;
+    }
+
+    /* ── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 10;
+      background: var(--navy);
+      padding: 12px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-text {
+      font-family: var(--font-m);
+      font-size: 10px;
+      color: rgba(255, 255, 255, .35);
+      letter-spacing: .08em;
+    }
+
+    .footer-icons {
+      display: flex;
+      gap: 10px;
+      font-size: 16px;
+      opacity: .4;
+    }
+
+    /* ── ANIMATIONS ─── */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .login-card {
+      animation: fadeIn .4s ease both;
+    }
+
+    .type-btn {
+      animation: fadeIn .35s ease both;
+    }
+
+    .type-btn:nth-child(1) {
+      animation-delay: .05s
+    }
+
+    .type-btn:nth-child(2) {
+      animation-delay: .10s
+    }
+
+    .type-btn:nth-child(3) {
+      animation-delay: .15s
+    }
+
+    .type-btn:nth-child(4) {
+      animation-delay: .20s
+    }
+
+    .type-btn:nth-child(5) {
+      animation-delay: .25s
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- WATERMARK -->
+  <div class="watermark">
+    <div class="watermark-inner"></div>
+  </div>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-emblem">TLC</div>
+      <div class="brand-text">
+        <div class="brand-name">TLC <span>Soft</span></div>
+        <div class="brand-sub">Competitive Technical &amp; Logistic Software · by Chapman</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="transport-icon" title="Marítimo">🚢</span>
+      <span class="transport-icon" title="Aéreo">✈️</span>
+      <span class="transport-icon" title="Terrestre">🚛</span>
+      <span class="transport-icon" title="Férreo">🚂</span>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <div class="page">
+    <div class="login-card">
+      <div class="card-header">
+        <div class="card-header-title">Bienvenido al Sistema</div>
+        <div class="card-header-sub">Seleccione su tipo de usuario e ingrese sus credenciales</div>
+        <div class="header-wave"></div>
+      </div>
+
+      <div class="card-body">
+
+        <!-- STEP 1 -->
+        <div class="step-label">
+          Tipo de usuario
+          <button class="help-btn"
+            onclick="alert('Profe, esta sería la página donde todos los usuarios entran: EMPRESAS / PROFESORES / ALUMNOS / FUNCIONARIOS DE EMPRESA')">
+            ❓ Clic para ver nota
+          </button>
+        </div>
+
+        <div class="user-type-grid">
+
+          <button class="type-btn selected" onclick="selectType(this,'Admin')">
+            <span class="type-icon">🛡️</span>
+            <span class="type-label">Admin</span>
+          </button>
+
+          <button class="type-btn" onclick="selectType(this,'Profesor')">
+            <span class="type-icon">🎓</span>
+            <span class="type-label">Profesor</span>
+          </button>
+
+          <button class="type-btn" onclick="selectType(this,'Alumno')">
+            <span class="type-icon">📚</span>
+            <span class="type-label">Alumno</span>
+          </button>
+
+          <button class="type-btn" onclick="selectType(this,'Empresa')">
+            <span class="type-icon">🏢</span>
+            <span class="type-label">Usuario Empresa</span>
+          </button>
+
+          <button class="type-btn" onclick="selectType(this,'Sección')">
+            <span class="type-icon">⚙️</span>
+            <span class="type-label">Usuario Sección</span>
+          </button>
+        </div>
+
+        <!-- SELECTED TYPE BADGE -->
+        <div class="selected-type-bar" id="selectedBadge">
+          🛡️ &nbsp; Ingresando como: <strong id="selectedTypeName">Administrador</strong>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-label step-label-2">Credenciales de acceso</div>
+
+        <div class="form-group">
+          <label class="form-label">Usuario / Cédula</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">👤</span>
+            <input class="form-input" type="text" placeholder="Ingrese su usuario o cédula" value="admin" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Contraseña</label>
+          <div class="input-icon-wrap">
+            <span class="input-icon">🔒</span>
+            <input class="form-input" type="password" placeholder="Ingrese su contraseña" value="adminadmin" />
+          </div>
+        </div>
+
+        <button class="btn-login" onclick="doLogin()">
+          🔐 &nbsp; Ingresar al Sistema
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-text">TLC SOFT · COMPETITIVE TECHNICAL &amp; LOGISTIC SOFTWARE · BY CHAPMAN · v1.0.0</div>
+    <div class="footer-icons">
+      <span title="Contenedor">📦</span>
+      <span title="Puerto">⚓</span>
+      <span title="Aduana">📋</span>
+      <span title="Global">🌐</span>
+    </div>
+  </footer>
+
+  <script>
+    const typeNames = {
+      'Admin': 'Administrador Central',
+      'Profesor': 'Profesor',
+      'Alumno': 'Alumno',
+      'Empresa': 'Usuario de Empresa',
+      'Sección': 'Usuario de Sección'
+    };
+    const typeIcons = {
+      'Admin': '🛡️', 'Profesor': '🎓', 'Alumno': '📚', 'Empresa': '🏢', 'Sección': '⚙️'
+    };
+
+    function selectType(btn, type) {
+      document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('selectedTypeName').textContent = typeNames[type];
+      document.getElementById('selectedBadge').innerHTML =
+        typeIcons[type] + ' &nbsp; Ingresando como: <strong>' + typeNames[type] + '</strong>';
+    }
+
+    function doLogin() {
+      // Simulación — en WPF esto dispara el comando LoginCmd del ViewModel
+      alert('✅ Login exitoso — abre Dashboard');
+    }
+  </script>
+
+</body>
+
+</html>
